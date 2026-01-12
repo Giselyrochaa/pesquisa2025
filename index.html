@@ -1,16 +1,306 @@
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Evereste - Gestão de Crises</title>
-    <!-- Importando Tailwind via CDN para simplificar o setup sem build complexo, 
-         embora em produção o ideal seja via PostCSS -->
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório Institucional de Satisfação - 2025</title>
     <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .print-only { display: none; }
+        @media print {
+            .no-print { display: none; }
+            .print-only { display: block; }
+            .page-break { page-break-before: always; }
+        }
+        .chart-container { position: relative; height: 300px; width: 100%; }
+        .metric-card { transition: transform 0.2s; }
+        .metric-card:hover { transform: translateY(-4px); }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- Header / Capa -->
+    <header class="bg-slate-900 text-white py-12 px-6 shadow-lg mb-8">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-2">Relatório de Satisfação e Impacto</h1>
+                <p class="text-slate-400 text-lg italic">Ciclo de Eventos - Consolidação Anual 2025</p>
+            </div>
+            <div class="mt-6 md:mt-0 text-right">
+                <span class="bg-blue-600 px-4 py-2 rounded-full text-sm font-semibold uppercase tracking-wider">Confidencial</span>
+                <p class="text-xs text-slate-400 mt-2">Gerado em: 12/01/2026</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 pb-20">
+
+        <!-- Sumário Executivo -->
+        <section class="bg-white rounded-xl shadow-sm p-8 mb-8 border border-slate-200">
+            <h2 class="text-2xl font-bold mb-4 text-slate-900 border-b pb-2">1. Sumário Executivo</h2>
+            <p class="mb-4 leading-relaxed">
+                Este relatório apresenta a análise consolidada das pesquisas de satisfação realizadas ao longo do ano de 2025, abrangendo um total de <strong>292 respostas</strong>. O desempenho geral reflete um altíssimo nível de engajamento e aprovação, com destaque para a qualidade técnica e curadoria de conteúdo. Os dados indicam que a instituição consolidou sua reputação na organização de eventos, atingindo uma zona de excelência no <em>Net Promoter Score</em> (NPS).
+            </p>
+        </section>
+
+        <!-- DASHBOARD VISUAL -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-bold mb-6 text-slate-900 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                </svg>
+                Dashboard de Indicadores Estratégicos
+            </h2>
+
+            <!-- KPIs -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="metric-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-600">
+                    <p class="text-slate-500 text-sm font-semibold uppercase">NPS Geral</p>
+                    <h3 class="text-4xl font-bold text-slate-900">82.5</h3>
+                    <p class="text-emerald-600 text-xs font-bold mt-1">Zona de Excelência</p>
+                </div>
+                <div class="metric-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-emerald-500">
+                    <p class="text-slate-500 text-sm font-semibold uppercase">Satisfação Geral</p>
+                    <h3 class="text-4xl font-bold text-slate-900">98.9%</h3>
+                    <p class="text-slate-400 text-xs mt-1">Muito Satisfeito + Satisfeito</p>
+                </div>
+                <div class="metric-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-indigo-500">
+                    <p class="text-slate-500 text-sm font-semibold uppercase">Expectativas</p>
+                    <h3 class="text-4xl font-bold text-slate-900">93.5%</h3>
+                    <p class="text-slate-400 text-xs mt-1">Atendeu ou Superou</p>
+                </div>
+                <div class="metric-card bg-white p-6 rounded-xl shadow-sm border-l-4 border-amber-500">
+                    <p class="text-slate-500 text-sm font-semibold uppercase">Recomendação</p>
+                    <h3 class="text-4xl font-bold text-slate-900">95.9%</h3>
+                    <p class="text-slate-400 text-xs mt-1">Afirmaram que recomendariam</p>
+                </div>
+            </div>
+
+            <!-- Gráficos -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Satisfação e Expectativa -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-semibold mb-6 text-slate-700">Distribuição de Satisfação vs. Expectativas</h4>
+                    <div class="chart-container">
+                        <canvas id="satisfactionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- NPS Breakdown -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-semibold mb-6 text-slate-700">Composição do NPS (Promotores vs. Detratores)</h4>
+                    <div class="chart-container">
+                        <canvas id="npsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Qualidade por Atributo -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-semibold mb-6 text-slate-700">Índice de Excelência por Atributo</h4>
+                    <div class="chart-container">
+                        <canvas id="attributesChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-4 italic">* Porcentagem de avaliações como "Excelente".</p>
+                </div>
+
+                <!-- Tecnológico -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h4 class="text-lg font-semibold mb-6 text-slate-700">Desempenho da Infraestrutura Digital</h4>
+                    <div class="chart-container">
+                        <canvas id="techChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Análise Qualitativa -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-emerald-50 p-8 rounded-xl border border-emerald-100">
+                <h3 class="text-xl font-bold text-emerald-900 mb-4 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    Pontos Positivos Identificados
+                </h3>
+                <ul class="space-y-3 text-emerald-800">
+                    <li class="flex items-start">
+                        <span class="font-bold mr-2">•</span> 
+                        <strong>Qualidade de Conteúdo:</strong> O maior índice de excelência (83.6%), evidenciando assertividade na escolha dos temas.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="font-bold mr-2">•</span> 
+                        <strong>Corpo de Palestrantes:</strong> Com 97.6% de aprovação (Bom/Excelente), a curadoria de convidados foi um pilar de sucesso.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="font-bold mr-2">•</span> 
+                        <strong>Aprovação da Organização:</strong> 74.7% consideram a logística excelente, o que reflete eficiência operacional.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="bg-amber-50 p-8 rounded-xl border border-amber-100">
+                <h3 class="text-xl font-bold text-amber-900 mb-4 flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                    </svg>
+                    Oportunidades de Melhoria
+                </h3>
+                <ul class="space-y-3 text-amber-800">
+                    <li class="flex items-start">
+                        <span class="font-bold mr-2">•</span> 
+                        <strong>Experiência Digital:</strong> Os índices de transmissão e estabilidade (aprox. 50% excelente) estão abaixo da média dos outros atributos.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="font-bold mr-2">•</span> 
+                        <strong>Segmento Crítico:</strong> Embora baixo (0.7%), há uma margem de insatisfação pontual em infraestrutura e organização que deve ser monitorada.
+                    </li>
+                    <li class="flex items-start">
+                        <span class="font-bold mr-2">•</span> 
+                        <strong>Superação vs. Plenitude:</strong> 6.5% de atendimento parcial nas expectativas indicam necessidade de maior alinhamento entre divulgação e entrega.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Conclusões e Recomendações -->
+        <section class="bg-white rounded-xl shadow-sm p-8 border border-slate-200">
+            <h2 class="text-2xl font-bold mb-6 text-slate-900">2. Conclusões e Recomendações Estratégicas</h2>
+            
+            <div class="space-y-6">
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-2">Conclusão Principal</h4>
+                    <p class="text-slate-600 leading-relaxed">
+                        Os eventos de 2025 foram um sucesso estratégico. A instituição não apenas atendeu às necessidades do público, mas superou as expectativas da maioria (54.1%). O NPS de 82.5 coloca a marca em um patamar de lealdade onde os participantes atuam como promotores orgânicos da instituição.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <div class="border-l-4 border-blue-600 pl-4">
+                        <h5 class="font-semibold text-slate-800">Expansão de Conteúdo</h5>
+                        <p class="text-sm text-slate-500">Manter a linha editorial atual, mas investir em formatos mais interativos, dado o feedback positivo sobre o conteúdo.</p>
+                    </div>
+                    <div class="border-l-4 border-blue-600 pl-4">
+                        <h5 class="font-semibold text-slate-800">Upgrade Tecnológico</h5>
+                        <p class="text-sm text-slate-500">Revisar fornecedores de streaming e conexão. O objetivo para 2026 é elevar o índice de "Excelente" na transmissão de 49% para pelo menos 70%.</p>
+                    </div>
+                    <div class="border-l-4 border-blue-600 pl-4">
+                        <h5 class="font-semibold text-slate-800">Infraestrutura Física</h5>
+                        <p class="text-sm text-slate-500">Auditar os sistemas de iluminação e áudio nos locais de evento, reduzindo as avaliações "Regulares" para zero.</p>
+                    </div>
+                    <div class="border-l-4 border-blue-600 pl-4">
+                        <h5 class="font-semibold text-slate-800">Fidelização</h5>
+                        <p class="text-sm text-slate-500">Implementar um programa de benefícios para os "Promotores" (NPS 9 e 10), visando garantir a recorrência nos eventos futuros.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Configurações Globais dos Gráficos
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#64748b';
+
+        // 1. Gráfico de Satisfação vs Expectativa (Barras Agrupadas)
+        const ctxSat = document.getElementById('satisfactionChart').getContext('2d');
+        new Chart(ctxSat, {
+            type: 'bar',
+            data: {
+                labels: ['Nível de Satisfação', 'Atendimento de Expectativas'],
+                datasets: [
+                    {
+                        label: 'Excelente / Superou',
+                        data: [71.2, 54.1],
+                        backgroundColor: '#2563eb',
+                        borderRadius: 6
+                    },
+                    {
+                        label: 'Satisfeito / Pleno',
+                        data: [27.7, 39.4],
+                        backgroundColor: '#60a5fa',
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' } }
+                }
+            }
+        });
+
+        // 2. NPS Breakdown (Donut)
+        const ctxNps = document.getElementById('npsChart').getContext('2d');
+        new Chart(ctxNps, {
+            type: 'doughnut',
+            data: {
+                labels: ['Promotores (9-10)', 'Passivos (7-8)', 'Detratores (0-6)'],
+                datasets: [{
+                    data: [246, 40, 5],
+                    backgroundColor: ['#10b981', '#f59e0b', '#ef4444'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                },
+                cutout: '70%'
+            }
+        });
+
+        // 3. Atributos de Qualidade (Radar ou Horizontal Bar)
+        const ctxAttr = document.getElementById('attributesChart').getContext('2d');
+        new Chart(ctxAttr, {
+            type: 'bar',
+            data: {
+                labels: ['Conteúdo', 'Palestrantes', 'Instalações', 'Organização'],
+                datasets: [{
+                    label: '% Avaliação Excelente',
+                    data: [83.6, 76.7, 75.7, 74.7],
+                    backgroundColor: '#4f46e5',
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { x: { max: 100 } }
+            }
+        });
+
+        // 4. Tecnológico (Barras)
+        const ctxTech = document.getElementById('techChart').getContext('2d');
+        new Chart(ctxTech, {
+            type: 'bar',
+            data: {
+                labels: ['A/V', 'Conexão', 'Transmissão', 'Iluminação'],
+                datasets: [{
+                    label: 'Excelente',
+                    data: [51.7, 51.0, 49.3, 51.7],
+                    backgroundColor: '#0ea5e9'
+                }, {
+                    label: 'Boa',
+                    data: [16.1, 18.5, 20.2, 18.5],
+                    backgroundColor: '#bae6fd'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: { y: { stacked: true }, x: { stacked: true } }
+            }
+        });
+    </script>
+</body>
 </html>
